@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saint-Émilion — A New Digital Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --ivory: #faf7f2;
+    --gold: #b8963e;
+    --gold-light: #d4af6a;
+    --gold-pale: #e8d5a3;
+    --charcoal: #1a1814;
+    --brown: #3a2e1e;
+    --muted: #6b5e4a;
+    --border: rgba(184,150,62,0.25);
+    --border-strong: rgba(184,150,62,0.55);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--charcoal);
+    color: var(--cream);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── SAMPLER BANNER ── */
+  .sampler-banner {
+    background: linear-gradient(135deg, #2a1f0e, #1a1814);
+    border-bottom: 2px solid var(--gold);
+    text-align: center;
+    padding: 0.9rem 1.5rem;
+    position: sticky; top: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .sampler-banner-text {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .sampler-banner-text span {
+    color: var(--muted);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    display: block;
+    margin-top: 0.15rem;
+  }
+  .sampler-cta-btn {
+    display: inline-block;
+    padding: 0.45rem 1.4rem;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .sampler-cta-btn:hover { background: var(--gold-light); }
+  .banner-pip {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative;
+    background: radial-gradient(ellipse at 50% 0%, #2e2416 0%, var(--charcoal) 70%);
+    text-align: center;
+    padding: 4rem 2rem 6rem;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-frame {
+    position: absolute; inset: 2.5rem;
+    border: 1px solid rgba(184,150,62,0.12);
+    pointer-events: none;
+  }
+  .hero-frame::before, .hero-frame::after {
+    content: '';
+    position: absolute;
+    width: 44px; height: 44px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .hero-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .hero-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  .hero-ornament {
+    font-size: 0.65rem;
+    letter-spacing: 0.42em;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.6rem, 7vw, 5.8rem);
+    font-weight: 400;
+    letter-spacing: 0.09em;
+    line-height: 1.1;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.45s forwards;
+  }
+
+  .hero h1 span {
+    color: var(--gold-light);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1em;
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 1.3rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-family: 'Cinzel', serif;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+
+  .hero-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2.5rem auto;
+    width: 260px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.9s forwards;
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: ''; flex: 1; height: 1px;
+  }
+  .hero-divider::before { background: linear-gradient(90deg, transparent, var(--border-strong)); }
+  .hero-divider::after  { background: linear-gradient(90deg, var(--border-strong), transparent); }
+  .hero-diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+  .hero-welcome {
+    max-width: 560px;
+    font-size: 1.08rem;
+    font-style: italic;
+    color: #c9bfa8;
+    line-height: 1.9;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1.05s forwards;
+  }
+
+  .hero-badge {
+    margin-top: 2.2rem;
+    display: inline-flex; align-items: center; gap: 1rem;
+    border: 1px solid var(--border-strong);
+    padding: 0.85rem 2.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    letter-spacing: 0.06em;
+    color: var(--gold-light);
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1.2s forwards;
+  }
+  .hero-badge-pip { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); }
+
+  .hero-buttons {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 1.35s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.8rem 2.2rem;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.8rem 2.2rem;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--cream); }
+
+  /* ── SCROLL HINT ── */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards;
+  }
+  .scroll-hint span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite 2s;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  /* ── PRIX FIXE BANNER ── */
+  .prix-fixe {
+    background: linear-gradient(135deg, #1e1a13, #221d14);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 2rem;
+    padding: 3rem 5vw;
+  }
+  .pf-left {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: italic;
+    color: #9a8a70;
+    text-align: right;
+    line-height: 1.8;
+  }
+  .pf-center {
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .pf-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .pf-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .pf-price sup { font-size: 1.6rem; vertical-align: top; padding-top: 0.9rem; display: inline-block; }
+  .pf-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    display: block;
+  }
+  .pf-right {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-style: italic;
+    color: #9a8a70;
+    line-height: 1.8;
+  }
+  .pf-courses {
+    display: flex; flex-direction: column; gap: 0.5rem;
+    align-items: center; margin-top: 1rem;
+  }
+  .pf-course-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pf-course-item::before { content: '✦'; color: var(--gold); font-size: 0.45em; }
+
+  /* ── MENU SECTIONS ── */
+  .menu-wrapper { max-width: 860px; margin: 0 auto; padding: 6rem 2rem; }
+
+  .menu-section {
+    margin-bottom: 5.5rem;
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.85s ease, transform 0.85s ease;
+  }
+  .menu-section.visible { opacity: 1; transform: none; }
+
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem; letter-spacing: 0.45em;
+    text-transform: uppercase; color: var(--gold);
+    display: block; margin-bottom: 0.7rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 300; color: var(--cream);
+    letter-spacing: 0.02em; line-height: 1.2;
+  }
+  .section-title em { color: var(--gold-light); font-style: italic; }
+  .section-rule {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-top: 1.3rem;
+  }
+  .section-rule::before, .section-rule::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .rule-gem { width: 5px; height: 5px; border: 1px solid var(--gold); transform: rotate(45deg); }
+
+  /* ── DISH ── */
+  .dish-grid { display: flex; flex-direction: column; }
+
+  .dish {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto auto;
+    gap: 0 2rem;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid rgba(184,150,62,0.09);
+    transition: background 0.2s;
+  }
+  .dish:last-child { border-bottom: none; }
+  .dish:hover { background: rgba(184,150,62,0.03); }
+
+  .dish-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.22rem; font-weight: 500;
+    color: var(--cream); letter-spacing: 0.04em;
+    line-height: 1.3; grid-column: 1; grid-row: 1;
+  }
+  .dish-desc {
+    font-size: 0.88rem; color: #7a6c58;
+    font-style: italic; margin-top: 0.3rem;
+    grid-column: 1; grid-row: 2; line-height: 1.65;
+  }
+  .dish-tag {
+    font-size: 0.65rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    font-family: 'Cinzel', serif;
+    border: 1px solid var(--border);
+    padding: 0.12rem 0.6rem;
+    display: inline-block; margin-top: 0.5rem;
+    grid-column: 1; grid-row: 3;
+  }
+  .dish-price {
+    grid-column: 2; grid-row: 1 / 4;
+    align-self: start;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; color: var(--gold);
+    white-space: nowrap; padding-top: 0.1rem;
+    letter-spacing: 0.04em; text-align: right;
+  }
+
+  /* ── FROMAGE BLOCK ── */
+  .fromage-block {
+    border: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    text-align: center;
+    position: relative;
+    background: rgba(184,150,62,0.03);
+  }
+  .fromage-block::before {
+    content: '✦ inclus ✦';
+    position: absolute; top: -0.65rem; left: 50%;
+    transform: translateX(-50%);
+    background: var(--charcoal);
+    padding: 0 1rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem; letter-spacing: 0.35em;
+    color: var(--gold);
+  }
+  .fromage-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic; color: var(--cream);
+  }
+  .fromage-desc { margin-top: 0.5rem; font-size: 0.9rem; font-style: italic; color: #7a6c58; }
+
+  /* ── DESSERT ── */
+  .dessert-grid {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 0.75rem 1rem; margin-top: 1.5rem;
+  }
+  .dessert-chip {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    color: #c9bfa8; padding: 0.35rem 1rem;
+    border: 1px solid rgba(184,150,62,0.2);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+  .dessert-chip:hover { border-color: var(--gold); color: var(--gold-light); }
+  .dessert-price-note {
+    text-align: center; margin-top: 1.2rem;
+    font-size: 0.88rem; font-style: italic; color: var(--muted);
+  }
+
+  /* ── TEAM ── */
+  .team-bar {
+    border-top: 1px solid var(--border);
+    padding: 3.5rem 2rem;
+    text-align: center;
+  }
+  .team-label {
+    font-family: 'Cinzel', serif; font-size: 0.58rem;
+    letter-spacing: 0.42em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem; display: block;
+  }
+  .team-row {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-style: italic; color: #b0a08a;
+  }
+  .team-row span { display: flex; align-items: center; gap: 0.5rem; }
+  .team-dot { width: 3px; height: 3px; background: var(--gold); border-radius: 50%; }
+
+  /* ── RESERVE BAR ── */
+  .reserve-bar {
+    background: linear-gradient(135deg, #1c1710, #1a1814);
+    border-top: 1px solid var(--border);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+  .reserve-bar p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-style: italic;
+    color: #b0a48c; margin-bottom: 1.5rem; line-height: 1.7;
+  }
+  .reserve-bar a.btn-primary { font-size: 0.7rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f0e0b;
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif; font-size: 1.1rem;
+    letter-spacing: 0.25em; color: var(--gold-light); margin-bottom: 0.4rem;
+  }
+  .footer-since {
+    font-size: 0.65rem; letter-spacing: 0.4em;
+    text-transform: uppercase; color: var(--muted);
+    font-family: 'Cinzel', serif;
+  }
+  .footer-details {
+    margin-top: 1.2rem; font-size: 0.85rem;
+    color: #4a4035; line-height: 2;
+  }
+  .footer-details a { color: var(--gold); text-decoration: none; }
+  .footer-details a:hover { color: var(--gold-light); }
+
+  /* ── WATERMARK ── */
+  .sampler-watermark {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    background: rgba(26,24,20,0.92);
+    border: 1px solid var(--border-strong);
+    padding: 0.7rem 1.2rem;
+    z-index: 300;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.2rem;
+    backdrop-filter: blur(6px);
+  }
+  .wm-top {
+    font-family: 'Cinzel', serif; font-size: 0.58rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .wm-bottom {
+    font-family: 'EB Garamond', serif; font-size: 0.78rem;
+    font-style: italic; color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .prix-fixe { grid-template-columns: 1fr; text-align: center; gap: 1rem; }
+    .pf-left, .pf-right { text-align: center; display: none; }
+    .menu-wrapper { padding: 4rem 1.2rem; }
+    .dish { grid-template-columns: 1fr; }
+    .dish-price { grid-column: 1; grid-row: auto; margin-top: 0.3rem; color: var(--gold); }
+    .fromage-block { padding: 2rem 1.5rem; }
+    .sampler-watermark { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY SAMPLER BANNER -->
+<div class="sampler-banner">
+  <div class="banner-pip"></div>
+  <div class="sampler-banner-text">
+    Website Sample — Saint-Émilion Restaurant
+    <span>This is a design preview · Not yet live</span>
+  </div>
+  <div class="banner-pip"></div>
+  <a href="mailto:hello.plateandpixel@gmail.com?subject=Website%20Redesign%20Inquiry%20-%20Saint-Emilion&body=Hello%2C%0A%0AI%20came%20across%20the%20design%20sample%20for%20Saint-Emilion%27s%20new%20website%20and%20would%20love%20to%20discuss%20bringing%20it%20to%20life.%0A%0AKind%20regards" class="sampler-cta-btn">Get This Website →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-frame"></div>
+  <p class="hero-ornament">Fort Worth, Texas &nbsp;·&nbsp; Since 1985</p>
+  <h1>Saint-Émilion<span>Restaurant Français</span></h1>
+  <p class="hero-sub">3617 West 7th Street &nbsp;&nbsp;·&nbsp;&nbsp; 817 737-2781</p>
+  <div class="hero-divider"><div class="hero-diamond"></div></div>
+  <p class="hero-welcome">
+    Bienvenue au Saint-Émilion. Tonight we propose a menu of classic French favorites and daily specials from Chef Pascal. We welcome your questions, your company, and your appetite.
+  </p>
+  <div class="hero-badge">
+    <div class="hero-badge-pip"></div>
+    Menu Prix Fixe — $59 per guest
+    <div class="hero-badge-pip"></div>
+  </div>
+  <div class="hero-buttons">
+    <a href="https://resy.com/cities/dfw/saint-emilion" target="_blank" class="btn-primary">Reserve a Table</a>
+    <a href="#menu" class="btn-outline">View the Menu ↓</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- PRIX FIXE -->
+<div class="prix-fixe">
+  <p class="pf-left">Four first courses are included at no extra charge. Other appetizers may be substituted for a small supplement.</p>
+  <div class="pf-center">
+    <span class="pf-label">Le Menu du Soir</span>
+    <div class="pf-price"><sup>$</sup>59</div>
+    <span class="pf-sub">Per Guest</span>
+    <div class="pf-courses">
+      <div class="pf-course-item">First Course</div>
+      <div class="pf-course-item">Main Course</div>
+      <div class="pf-course-item">Cheese &amp; Salad</div>
+    </div>
+  </div>
+  <p class="pf-right">Beverages, taxes and gratuity are additional. No split main courses. Vegetarian options available upon request.</p>
+</div>
+
+<!-- MENU -->
+<div class="menu-wrapper" id="menu">
+
+  <!-- APPETIZERS -->
+  <section class="menu-section">
+    <div class="section-header">
+      <span class="section-tag">Pour commencer</span>
+      <h2 class="section-title"><em>Appetizers</em></h2>
+      <div class="section-rule"><div class="rule-gem"></div></div>
+    </div>
+    <div class="dish-grid">
+      <div class="dish">
+        <span class="dish-name">Soupe à l'Oignon Les Halles</span>
+        <span class="dish-desc">French onion soup gratinée as served in Paris</span>
+        <span class="dish-tag">Included · $10 à la carte</span>
+        <span class="dish-price"></span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Potage du Jour</span>
+        <span class="dish-desc">Today's soup — consult your waiter</span>
+        <span class="dish-tag">Included · $10 à la carte</span>
+        <span class="dish-price"></span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Les Betteraves</span>
+        <span class="dish-desc">Roasted heirloom golden and red beets, whipped goat cheese and fresh herbs</span>
+        <span class="dish-tag">Included · $10 à la carte</span>
+        <span class="dish-price"></span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Tartare de Boeuf</span>
+        <span class="dish-desc">Tenderloin steak tartare (raw), traditional accoutrements, truffle chips</span>
+        <span class="dish-tag">Included · $10 à la carte</span>
+        <span class="dish-price"></span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Terrine de Campagne</span>
+        <span class="dish-desc">Country pâté with cornichons et moutarde à l'ancienne</span>
+        <span class="dish-price">$7 / $12</span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Escargots Bourguignonne</span>
+        <span class="dish-desc">Half dozen snails in Saint-Émilion's garlic and parsley butter, topped with puff pastry rounds</span>
+        <span class="dish-price">$9 / $14</span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Tartiflette des Alpes</span>
+        <span class="dish-desc">Melted alpine cheese with caramelized onion, thin sliced potato and speck prosciutto</span>
+        <span class="dish-price">$7 / $12</span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Gratin de Fruits de Mer</span>
+        <span class="dish-desc">Lobster, scallops and shrimp, sauce mornay, gruyère gratin</span>
+        <span class="dish-price">$10 / $15</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAINS -->
+  <section class="menu-section">
+    <div class="section-header">
+      <span class="section-tag">Plats de Résistance</span>
+      <h2 class="section-title"><em>Main Courses</em></h2>
+      <div class="section-rule"><div class="rule-gem"></div></div>
+    </div>
+    <div class="dish-grid">
+      <div class="dish">
+        <span class="dish-name">Filet au Poivre, Pommes de Terre Frites</span>
+        <span class="dish-desc">Beef tenderloin, cognac–black peppercorn sauce, with thin french fries — <em>No well done, please</em></span>
+        <span class="dish-price">+$11</span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Daube de Boeuf</span>
+        <span class="dish-desc">"The Provençal cousin to beef bourguignon" — blade chuck roast slowly braised in red wine with mirepoix, aromatics, olives and lardons</span>
+        <span class="dish-price"></span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Côtes d'Agneau</span>
+        <span class="dish-desc">Lamb chops, ratatouille stuffed tomato, roasted garlic purée, lamb jus</span>
+        <span class="dish-price"></span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Magret de Canard Griottines</span>
+        <span class="dish-desc">Duck breast cooked like a steak (medium–medium rare), confit and duck fat potatoes, brandy cherries</span>
+        <span class="dish-price"></span>
+      </div>
+      <div class="dish">
+        <span class="dish-name">Saint-Jacques du Chef</span>
+        <span class="dish-desc">Cape Cod sea scallops — preparation changes daily, consult your waiter. Also available as appetizer.</span>
+        <span class="dish-price">$10 / $15</span>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem; padding:1rem 1.5rem; border-left:2px solid var(--border-strong); font-style:italic; color:var(--muted); font-size:0.92rem;">
+      Vegetarian preference? We'll ask the kitchen to prepare a special main course for you.
+    </div>
+  </section>
+
+  <!-- FROMAGE -->
+  <section class="menu-section">
+    <div class="section-header">
+      <span class="section-tag">Inclus avec le Menu</span>
+      <h2 class="section-title"><em>Salade &amp; Fromage</em></h2>
+      <div class="section-rule"><div class="rule-gem"></div></div>
+    </div>
+    <div class="fromage-block">
+      <div class="fromage-name">Garden Greens &amp; Two Cheeses</div>
+      <p class="fromage-desc">Garden greens in vinaigrette maison, two cheeses and fig–walnut confiture</p>
+    </div>
+  </section>
+
+  <!-- DESSERTS -->
+  <section class="menu-section">
+    <div class="section-header">
+      <span class="section-tag">Les Desserts</span>
+      <h2 class="section-title"><em>Desserts</em></h2>
+      <div class="section-rule"><div class="rule-gem"></div></div>
+    </div>
+    <p class="dessert-price-note">See our dessert menu or ask your server — all desserts $10</p>
+    <div class="dessert-grid">
+      <div class="dessert-chip">Mousse au Chocolat</div>
+      <div class="dessert-chip">Pascal's Tiramisu</div>
+      <div class="dessert-chip">Seasonal Tarte</div>
+      <div class="dessert-chip">Crème Brûlée</div>
+      <div class="dessert-chip">Café Liegeois</div>
+      <div class="dessert-chip">& more…</div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <div class="team-bar menu-section">
+    <span class="team-label">L'Équipe du Saint-Émilion</span>
+    <div class="team-row">
+      <span>Pascal — Chef de Cuisine <div class="team-dot"></div></span>
+      <span>Ambyr — Sommelier <div class="team-dot"></div></span>
+      <span>Bernard — Fondateur</span>
+    </div>
+    <p style="margin-top:1.8rem; font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:#6a5e4e;">Bienvenue chez nous!</p>
+  </div>
+</div>
+
+<!-- RESERVE BAR -->
+<div class="reserve-bar">
+  <p>Join us for an unforgettable evening of classic French cuisine.<br>We look forward to welcoming you.</p>
+  <a href="https://resy.com/cities/dfw/saint-emilion" target="_blank" class="btn-primary">Reserve on Resy</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Saint-Émilion</div>
+  <div class="footer-since">French Restaurant Since 1985</div>
+  <div class="footer-details">
+    3617 West 7th Street, Fort Worth, Texas<br>
+    <a href="tel:8177372781">817 737-2781</a>&nbsp;·&nbsp;<a href="/cdn-cgi/l/email-protection#aaf9cbc3c4deefc7c3c6c3c5c4ecfdeacdc7cbc3c684c9c5c7"><span class="__cf_email__" data-cfemail="287b4941465c6d4541444147466e7f684f45494144064b4745">[email&#160;protected]</span></a>
+  </div>
+</footer>
+
+<!-- FLOATING WATERMARK -->
+<div class="sampler-watermark">
+  <span class="wm-top">Design Sample</span>
+  <span class="wm-bottom">saint-emilionrestaurant.com</span>
+</div>
+
+<script>
+  const sections = document.querySelectorAll('.menu-section');
+
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.08 }
+  );
+
+  sections.forEach(el => observer.observe(el));
+
+  // Reveal sections already in the viewport on load or after anchor jump
+  function revealVisible() {
+    sections.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) el.classList.add('visible');
+    });
+  }
+
+  window.addEventListener('load', () => setTimeout(revealVisible, 50));
+  window.addEventListener('hashchange', () => setTimeout(revealVisible, 100));
+</script>
+</body>
+</html>
